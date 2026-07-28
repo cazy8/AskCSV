@@ -1,0 +1,26 @@
+# Local credentials and environment configuration
+.streamlit/secrets.toml
+.env
+.env.*
+!.env.example
+
+# Python environments, caches, and test output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local Streamlit runtime files
+*.log
+*.pid
+
+# Operating system artifacts
+.DS_Store
+Thumbs.db
+
+# Optional interview/reference documents not included in the GitHub submission
+ai_csv_explorer_plan (1).md
+PROJECT_CONTEXT.md

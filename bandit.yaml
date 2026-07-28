@@ -1,0 +1,2 @@
+skips:
+  - B102  # The only exec call is gated by AST validation and a restricted namespace.
