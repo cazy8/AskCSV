@@ -1,5 +1,7 @@
 # Local credentials and environment configuration
-.streamlit/secrets.toml
+.streamlit/*
+!.streamlit/config.toml
+!.streamlit/secrets.toml.example
 .env
 .env.*
 !.env.example
@@ -24,3 +26,5 @@ Thumbs.db
 # Optional interview/reference documents not included in the GitHub submission
 ai_csv_explorer_plan (1).md
 PROJECT_CONTEXT.md
+SECURITY_CONSIDERATIONS.md
+THOUGHT_PROCESS_AND_SECURITY.md
