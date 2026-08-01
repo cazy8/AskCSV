@@ -143,58 +143,6 @@ python -m pip_audit -r requirements.txt
 
 GitHub Actions runs these checks for pull requests and pushes to `main`.
 
-## GitHub Deployment Preparation
-
-The repository is ready to push, but GitHub authentication and creating the remote repository must be done from your own GitHub account.
-
-For this prepared local folder, use:
-
-```powershell
-git commit -m "Prepare secure AI CSV Explorer"
-git remote add origin https://github.com/YOUR-USERNAME/ai-csv-explorer.git
-git push -u origin main
-```
-
-If starting from a fresh folder that has not been initialized as a Git repository yet, run this first:
-
-```powershell
-git init
-git branch -M main
-git add .
-```
-
-Before committing, confirm that no secret is tracked:
-
-```powershell
-git status
-git check-ignore .streamlit/secrets.toml
-```
-
-`.streamlit/secrets.toml`, `.env`, virtual environments, Python caches, logs, and process IDs are ignored by `.gitignore`.
-
-Include in GitHub:
-
-- Application source: `app.py` and `core/`.
-- Tests and quality config: `tests/`, `pytest.ini`, and `bandit.yaml`.
-- Dependency and runtime files: `requirements.txt`, `requirements-dev.txt`, and `runtime.txt`.
-- Deployment files: `Dockerfile`, `.dockerignore`, `.github/`, and `.streamlit/config.toml`.
-- Safe setup examples: `.env.example` and `.streamlit/secrets.toml.example`.
-- Documentation: `README.md` and `SECURITY.md`.
-- Public screenshots: `docs/screenshots/*.png`, after checking that they do not show secrets, private data, or local tokens.
-
-Do not include in GitHub:
-
-- Real credentials: `.streamlit/secrets.toml`, `.env`, or any copied API key.
-- Local runtime files: `.venv/`, caches, logs, PID files, and test caches.
-- Private notes and reference Markdown: `PROJECT_CONTEXT.md`, `ai_csv_explorer_plan (1).md`, `SECURITY_CONSIDERATIONS.md`, and `THOUGHT_PROCESS_AND_SECURITY.md`.
-- Uploaded user datasets unless they are intentionally public, anonymized, and allowed for submission.
-
-## Streamlit Community Cloud
-
-1. Push the repository to GitHub.
-2. Create a Streamlit Community Cloud app from `main` using `app.py` as the entry point.
-3. In the app settings, add `OPENAI_API_KEY` and optionally `OPENAI_MODEL` to the Secrets section.
-4. Do not add a real secret to the repository, README, issue tracker, or screenshots.
 
 ## Docker Deployment
 
